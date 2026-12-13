@@ -15,6 +15,8 @@
 - **The default tool changed.** Text, numbers, charts, transitions, overlays and captions now go to **Python + ffmpeg**. Manim, PixiJS, Rapier and Three.js keep their places in the table.
 - The ready-made block table, the version pin and the other parts that belonged to the previous default were removed or rewritten.
 
+Earlier versions: see the GitHub Releases page.
+
 ## Why this exists
 
 Code-driven video offers many tools, and choosing wrongly wastes hours: a physics engine for a simple fall, a 3D engine for a flat chart, a particle system where an overlay would do. This skill gives Claude one decision table and a few firm rules, so every scene gets the simplest tool that works.
