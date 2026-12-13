@@ -6,15 +6,14 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
-![Default: HyperFrames](https://img.shields.io/badge/default-HyperFrames-informational)
+![Default: Python + ffmpeg](https://img.shields.io/badge/default-Python%20%2B%20ffmpeg-informational)
 
 **Contents:** [Why](#why-this-exists) · [What makes it different](#what-makes-it-different) · [Decision tree](#decision-tree) · [Decision table](#decision-table) · [Examples](#examples) · [Rules](#rules) · [Why deterministic](#why-deterministic) · [Requirements](#requirements) · [Install](#install) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
 
-## What's new in v1.1.0
+## What's new in v1.2.0
 
-- **Readability and memory rules**, taken from our trials: text at least 28 px with contrast at least 3:1, nothing unchanged for longer than 3 seconds (a deliberate hold is marked with `data-hold`), `npm run check` must pass before a section counts as done, and close other apps before a render. They are listed in full in [SKILL.md](SKILL.md).
-- **Ready-made blocks by scene type:** a table from what is on screen to a HyperFrames registry block, with the search and install commands, in [SKILL.md](SKILL.md). The blocks are a starting point to adapt, not finished scenes.
-- **Pin the HyperFrames version** (the trials used 0.9.41) for consistent projects.
+- **The default tool changed.** Text, numbers, charts, transitions, overlays and captions now go to **Python + ffmpeg**. Manim, PixiJS, Rapier and Three.js keep their places in the table.
+- The ready-made block table, the version pin and the other parts that belonged to the previous default were removed or rewritten.
 
 ## Why this exists
 
@@ -24,7 +23,7 @@ Code-driven video offers many tools, and choosing wrongly wastes hours: a physic
 
 These are the author's own rules, found by building code-driven videos:
 
-- **Simplest tool first.** HyperFrames is the default. Physics, 3D and particle engines are only for scenes that truly need them, which keeps previews light.
+- **Simplest tool first.** Python + ffmpeg is the default. Physics, 3D and particle engines are only for scenes that truly need them, which keeps previews light.
 - **One tool per scene.** Tools mix in one video, but each scene gets exactly one, so nothing is built twice.
 - **Deterministic by design.** Every frame is a pure function of time: no clock reads, no unseeded randomness, no network. Any frame can be requested at any moment and always looks the same.
 - **Preview before render.** Rendering is expensive, so you decide when it happens.
@@ -37,7 +36,7 @@ These are the author's own rules, found by building code-driven videos:
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026"}}}%%
 flowchart LR
     S["A scene"] --> Q1{"What is in it?"}
-    Q1 -- "numbers, text, charts" --> H["HyperFrames"]
+    Q1 -- "numbers, text, charts" --> H["Python + ffmpeg"]
     Q1 -- "formulas" --> M["Manim"]
     Q1 -- "particles" --> P["PixiJS"]
     Q1 -- "falling objects" --> R["Rapier"]
@@ -63,36 +62,36 @@ flowchart LR
 
 | What is in the scene | Tool | How |
 |---|---|---|
-| Numbers, counters, charts, text, transitions, overlays, captions | **HyperFrames** | Main editing tool: root composition, timeline, GSAP animation. Browse the catalog with `npx hyperframes catalog --tag=transition`, `--tag=overlay` or `--tag=text`. |
-| Math formulas, equations, diagram drawing | **Manim** | Render a clip with `manim render -qh scene.py Scene` and place it in the HyperFrames composition as a muted `<video>`. Formula typesetting needs LaTeX. |
-| Explosions, particles, sparks, smoke, confetti | **PixiJS** (v8) | 2D WebGL canvas, drawn from the time of each frame, with seeded randomness. |
+| Numbers, counters, charts, text, transitions, overlays, captions | **Python + ffmpeg** | Main editing tool. Python builds the scenes (and draws what ffmpeg cannot, such as a chart or a counter, frame by frame); ffmpeg does text (`drawtext` or subtitles), overlays (`overlay`), transitions (`xfade`) and encoding. |
+| Math formulas, equations, diagram drawing | **Manim** | Render a clip with `manim render -qh scene.py Scene` and join it with the other scenes with ffmpeg. Formula typesetting needs LaTeX. |
+| Explosions, particles, sparks, smoke, confetti | **PixiJS** (v8) | 2D WebGL canvas, drawn in a browser from the time of each frame, with seeded randomness. Save the frames and join them with ffmpeg. |
 | Heavy objects falling, collisions, piles | **Rapier** (2D/3D physics) | The simulation is pre-computed with a fixed step (for example 1/30 s) and read back by time. |
-| Camera orbiting a machine or model (3D) | **Three.js** | 3D canvas driven by the frame time, with the composition's duration set. |
+| Camera orbiting a machine or model (3D) | **Three.js** | 3D canvas drawn in a browser from the frame time, for the length of the scene. The saved frames become the clip with ffmpeg. |
 
 ## Examples
 
 | Scene | Tool | Why |
 |---|---|---|
-| A counter rising from 0 to 1 million with captions | HyperFrames | Numbers and text are its core job. |
+| A counter rising from 0 to 1 million with captions | Python + ffmpeg | Numbers and text are its core job. |
 | The quadratic formula appearing line by line | Manim | A formula on screen. |
-| Confetti bursting at the end of a video | PixiJS | A custom particle effect (check the HyperFrames overlay catalog first). |
+| Confetti bursting at the end of a video | PixiJS | A custom particle effect. |
 | Boxes dropping onto a table and tumbling | Rapier | Real collisions. |
 | The camera circling an engine | Three.js | A 3D orbit. |
-| A simple slide-in of a title | HyperFrames, with GSAP | No physics or 3D needed. |
+| A simple slide-in of a title | Python + ffmpeg | No physics or 3D needed. |
 
 ## Rules
 
-1. **Start with HyperFrames.** Most scenes (illustrations with narration, transitions and captions) need nothing else. The other tools are for graphics-heavy scenes only.
+1. **Start with Python + ffmpeg.** Most scenes (illustrations with narration, transitions and captions) need nothing else. The other tools are for graphics-heavy scenes only.
 2. **Formula on screen?** Use Manim.
-3. **Physics not needed?** Skip Rapier; simple motion is easier with GSAP.
-4. **Simple 2D effect?** Check the HyperFrames overlay catalog first (film grain, light leak, glitch). Use PixiJS only for custom particles.
+3. **Physics not needed?** Skip Rapier; simple motion is easier with an easing function in Python or an ffmpeg expression.
+4. **Simple 2D effect?** Try ffmpeg first (the `noise` filter for film grain, or an effect clip laid over with `overlay` or `blend`). Use PixiJS only for custom particles.
 5. **No 3D needed?** Skip Three.js; it is heavy. Keep previews light on low-memory machines.
 6. **Stay deterministic.** No `Date.now()`, no unseeded randomness, no network requests.
 7. **Preview before rendering.** Rendering is expensive, so stay in preview and let the user decide when to render.
 
 ## Why deterministic
 
-Every frame is drawn as a pure function of time (the `hf-seek` event's `e.detail.time` in HyperFrames). With no clock reads, no unseeded randomness and no network calls, any frame can be requested at any moment and always looks the same.
+Every frame is drawn as a pure function of time (`t = frame number / frames per second`). With no clock reads, no unseeded randomness and no network calls, any frame can be requested at any moment and always looks the same.
 
 ## Requirements
 
@@ -100,12 +99,13 @@ Everything below is checked on the first run, and the skill offers to install on
 
 | Needed | For | How it is set up |
 |---|---|---|
-| Node.js and HyperFrames | The main composition (always) | Install Node.js, then `npx hyperframes` |
+| Python 3, ffmpeg and ffprobe | The main editing work (always) | Install from python.org and ffmpeg.org, then open a new terminal |
 | Manim (Python) | Formula scenes | `pip install manim` |
 | LaTeX | Formula typesetting (`MathTex`) in Manim | Ask first; text and shapes work without it |
-| PixiJS, Rapier, Three.js | Particle, physics and 3D scenes | Install once with npm in a shared tools folder, copy the built file into the project's `lib/` |
+| Node.js, PixiJS, Rapier, Three.js | Particle, physics and 3D scenes | Install Node.js, install the libraries once with npm in a shared tools folder, copy the built file into the project's `lib/` |
+| A headless browser (for example Playwright for Python) | Saving frames from browser-drawn scenes | `pip install playwright`, then `playwright install chromium` |
 
-Versions this skill was tested with (check the current releases before relying on them): Three.js 0.187, PixiJS 8.23, Rapier 0.21 (the `-compat` npm build), HyperFrames CLI 0.9 (pin the project at 0.9.41), Manim 0.22. Install the libraries once in a shared tools folder and copy the library's built JavaScript file into each project's `lib/` folder, so projects load nothing from the network.
+Versions this skill was tested with (check the current releases before relying on them): Three.js 0.187, PixiJS 8.23, Rapier 0.21 (the `-compat` npm build), Manim 0.22. Install the libraries once in a shared tools folder and copy the library's built JavaScript file into each project's `lib/` folder, so projects load nothing from the network.
 
 ## Install
 
@@ -129,30 +129,31 @@ Claude: Rapier. Heavy objects falling and colliding need a physics engine. I
         will pre-compute the simulation with a fixed step (1/30 s), store the
         positions for every frame and read them back by time, so every frame
         stays deterministic. The captions and transitions in the same scene
-        stay in HyperFrames.
+        stay in Python + ffmpeg.
 You:    And the title card with the formula at the end?
-Claude: Manim for the formula, rendered as a clip and placed into the
-        HyperFrames composition as a muted video. Formula typesetting needs
+Claude: Manim for the formula, rendered as a clip and joined with the
+        other scenes with ffmpeg. Formula typesetting needs
         LaTeX; it is not installed, so do you want me to use it anyway?
 ```
 
 ## FAQ
 
-**Why is HyperFrames the default?** Most scenes are illustrations with narration, transitions and captions, and it covers all of that on its own.
+**Why is Python + ffmpeg the default?** Most scenes are illustrations with narration, transitions and captions, and it covers that without a second engine.
 
-**Can I mix tools in one video?** Yes. The tool is chosen per scene; for example a Manim clip is placed inside the HyperFrames composition as a muted video.
+**Can I mix tools in one video?** Yes. The tool is chosen per scene; for example a Manim clip is joined with the other scenes with ffmpeg.
 
-**When should I avoid Rapier or Three.js?** When the scene needs no physics or no 3D. Simple motion is easier with GSAP, and Three.js is heavy.
+**When should I avoid Rapier or Three.js?** When the scene needs no physics or no 3D. Simple motion is easier in Python or ffmpeg, and Three.js is heavy.
 
 ## Limitations
 
 - It is a decision guide: it picks the tool but does not build the scene for you.
+- It ships no scripts, including none for saving frames from browser-drawn scenes.
 - Formula scenes need a LaTeX install for formula typesetting.
 - Versions listed above are the ones it was tested with and may need updating.
 
 ## Credits
 
-The visual identity of this repository (its color palette and art direction) is the author's own. The banner illustration was generated with Google Flow (Nano Banana) from original prompts, and the lettering was added afterwards. The title is set in Cinzel Decorative, the script line in Pinyon Script and the subtitle in Cormorant Garamond, all under the SIL Open Font License. The tool icons on the banner are simple illustrations drawn for this project, not the official logos of HyperFrames, Manim, PixiJS, Rapier or Three.js.
+The visual identity of this repository (its color palette and art direction) is the author's own. The banner illustration was generated with Google Flow (Nano Banana) from original prompts, and the lettering was added afterwards. The title is set in Cinzel Decorative, the script line in Pinyon Script and the subtitle in Cormorant Garamond, all under the SIL Open Font License. The tool icons on the banner are simple illustrations drawn for this project, not the official logos of any tool.
 
 ## License
 
