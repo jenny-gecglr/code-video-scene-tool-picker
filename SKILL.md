@@ -1,9 +1,9 @@
 ---
-name: code-video-scene-tool-picker
+name: pick-the-right-animation-tool
 description: Picks the right code-based animation tool for a video scene. Numbers, charts, text and transitions go to Python + ffmpeg; formulas to Manim; explosions and particles to PixiJS; falling or colliding objects to Rapier physics; orbiting 3D models to Three.js. Use when someone asks "how should we build this scene", or mentions formula, particle, physics, 3D or chart animation.
 ---
 
-# Code Video Scene Tool Picker
+# Pick the Right Animation Tool
 
 Choose one animation tool per scene. Default to the simplest tool that works.
 

@@ -1,6 +1,6 @@
-# Code Video Scene Tool Picker
+# Pick the Right Animation Tool
 
-![Code Video Scene Tool Picker](assets/banner.jpg)
+![Pick the Right Animation Tool](assets/banner.jpg)
 
 > One decision table, seven firm rules: the simplest code-based animation tool for every scene of your video, and every frame drawn as a pure function of time.
 
@@ -112,10 +112,10 @@ Versions this skill was tested with (check the current releases before relying o
 ## Install
 
 ```bash
-git clone https://github.com/jenny-gecglr/code-video-scene-tool-picker.git ~/.claude/skills/code-video-scene-tool-picker
+git clone https://github.com/jenny-gecglr/pick-the-right-animation-tool.git ~/.claude/skills/pick-the-right-animation-tool
 ```
 
-Or download the folder and place it at `~/.claude/skills/code-video-scene-tool-picker`.
+Or download the folder and place it at `~/.claude/skills/pick-the-right-animation-tool`.
 
 ## Example prompts
 
