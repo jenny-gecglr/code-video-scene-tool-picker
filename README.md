@@ -1,14 +1,36 @@
 # Pick the Right Animation Tool
 
-![Pick the Right Animation Tool](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="Pick the Right Animation Tool" width="770">
 
-> One decision table, seven firm rules: the simplest code-based animation tool for every scene of your video, and every frame drawn as a pure function of time.
+**One decision table, seven firm rules: the simplest code-based animation tool for every scene of your video, and every frame drawn as a pure function of time.**
 
 *Claude Code skill: a decision guide with no code*
+
+Describe a scene and Claude names one tool for it: Python + ffmpeg by default, Manim for formulas, PixiJS for particles, Rapier for falling objects, Three.js for a 3D orbit. It checks what is installed and asks before installing only what that scene needs.
+
+**Needs:** Claude Code to ask the questions. Building the scenes needs Python 3 and ffmpeg, plus Manim, LaTeX, Node.js or a headless browser only for the scenes that use them. Details in [Requirements](#requirements).
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
 ![Default: Python + ffmpeg](https://img.shields.io/badge/default-Python%20%2B%20ffmpeg-informational)
+
+## Try it in two steps
+
+There is no code to run: the skill is the [decision table](#decision-table) and the [rules](#rules). You can read the table and pick a tool yourself, or let Claude do it.
+
+1. Put the skill in your Claude skills folder:
+
+   ```bash
+   git clone https://github.com/jenny-gecglr/pick-the-right-animation-tool.git ~/.claude/skills/pick-the-right-animation-tool
+   ```
+
+2. Start Claude Code and describe one scene:
+
+   ```text
+   This scene shows boxes falling onto a table. What do we use?
+   ```
+
+By the table, that scene goes to Rapier, while its captions and transitions stay in Python + ffmpeg. See the [example conversation](#example-conversation).
 
 **Contents:** [Why](#why-this-exists) · [What makes it different](#what-makes-it-different) · [Decision tree](#decision-tree) · [Decision table](#decision-table) · [Examples](#examples) · [Rules](#rules) · [Why deterministic](#why-deterministic) · [Requirements](#requirements) · [Install](#install) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
 
