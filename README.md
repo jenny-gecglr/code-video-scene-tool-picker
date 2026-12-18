@@ -4,6 +4,8 @@
 
 > One decision table, seven firm rules: the simplest code-based animation tool for every scene of your video, and every frame drawn as a pure function of time.
 
+*Claude Code skill: a decision guide with no code*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
 ![Default: Python + ffmpeg](https://img.shields.io/badge/default-Python%20%2B%20ffmpeg-informational)
